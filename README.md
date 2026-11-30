@@ -71,6 +71,8 @@ cd launchd-agenda
 ./install.sh --dry-run  # shows what it would do
 ```
 
+Skill only (any agent): `npx skills add lucas-saldanha-werneck/launchd-agenda`
+
 `install.sh` loads nothing unless you pass `--load`. It exits with an error, without writing the launchd
 job, if a copy fails. Without `--prefix`, the launchd-overdue job reads
 its prefixes from the config file on each run; with `--prefix`, that prefix is written into the job. Jobs you create with `claude-agenda add` are
