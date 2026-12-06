@@ -2,6 +2,9 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-06
+- Shorter skill, same behaviour: `skills/launchd-agenda/SKILL.md` went from 6,092 to about 3,800 characters. The step list that appeared twice, the Find-the-command section, Examples, Prerequisites and Limitations are merged or gone. The `claude-agenda` command is unchanged.
+
 ## [0.3.0] - 2026-11-13
 - Renamed the skill to `launchd-agenda` (the old name broke the skill schema). The `claude-agenda` command keeps its name.
 - Skill frontmatter has `version` and `tags`; the skill has Purpose, Prerequisites, Limitations and Troubleshooting sections; the description is in the third person.
