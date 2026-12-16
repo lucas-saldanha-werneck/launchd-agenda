@@ -68,7 +68,7 @@ else
   # a long name the launcher shortened (no claude-agenda- prefix, no date): only the @claude_agenda tag identifies it
   tagged="claude-claude-jbei-confere-re-1797420006"
   "$TM" new-session -d -s "$tagged" "sleep 2; sh '$R/bin/claude-close-self' 1 > '$W/close3.out' 2>&1; sleep 60"
-  "$TM" set-option -t "=$tagged" @claude_agenda 1
+  "$TM" set-option -t "=$tagged:" @claude_agenda 1
   wait_for 15 sh -c "! '$TM' has-session -t '=$tagged' 2>/dev/null" \
     && ok "claude-close-self closed a session tagged @claude_agenda" || bad "'$tagged' still open: $(cat "$W/close3.out" 2>&1)"
   "$TM" new-session -d -s "my-work" "sh '$R/bin/claude-close-self' 1 > '$W/close2.out' 2>&1; sleep 60"

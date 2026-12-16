@@ -173,7 +173,7 @@ session; prefixes in capitals are always accepted. Such a prefix (or `run`, `add
 
 It closes only tmux sessions whose name starts with `claude-agenda-`, or that carry the tmux option
 `@claude_agenda=1`. `claude-agenda` starts your `launch_command` with `CLAUDE_AGENDA_RUN=1`; a launcher that
-sees it can tag the session it opens (`tmux set-option -t =NAME @claude_agenda 1`; `claude-open` from
+sees it can tag the session it opens (`tmux set-option -t =NAME: @claude_agenda 1`; `claude-open` from
 remote-sessions 0.6.1 does), which works whatever the session name is. To let it close sessions opened by
 your own launcher by name instead, put one extended regex per line in `~/.config/claude-agenda/close-self-allow` (another
 file: `$CLAUDE_CLOSE_SELF_ALLOW_FILE`; blank lines and `#` lines are ignored), or set one regex in
