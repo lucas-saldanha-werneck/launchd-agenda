@@ -2,6 +2,9 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-16
+- Fix: `claude-close-self` refused to close a scheduled session whose launcher had shortened the name (a long `--name` lost its date, so the allow-list regex did not match). `claude-agenda` now starts the `launch_command` with `CLAUDE_AGENDA_RUN=1`; a launcher that understands it (`claude-open` from remote-sessions 0.6.1) tags the tmux session with `@claude_agenda`, and `claude-close-self` closes any session carrying that tag, whatever its name. The `claude-agenda-` prefix and the allow-list work as before.
+
 ## [0.4.0] - 2026-12-06
 - Shorter skill, same behaviour: `skills/launchd-agenda/SKILL.md` went from 6,092 to about 3,800 characters. The step list that appeared twice, the Find-the-command section, Examples, Prerequisites and Limitations are merged or gone. The `claude-agenda` command is unchanged.
 

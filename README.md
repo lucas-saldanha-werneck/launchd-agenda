@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/lucas-saldanha-werneck/launchd-agenda/actions/workflows/test.yml/badge.svg)](https://github.com/lucas-saldanha-werneck/launchd-agenda/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/lucas-saldanha-werneck/launchd-agenda)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.1-blue)](CHANGELOG.md)
 [![Skill score](https://img.shields.io/badge/skill%20score-98.8%20A-brightgreen)](https://github.com/NVIDIA/SkillEvaluator)
 [![plugin score (proposal)](https://img.shields.io/badge/plugin%20score%20(proposal)-93.8%20A-brightgreen)](https://github.com/NVIDIA/SkillEvaluator/issues/508)
 
@@ -171,8 +171,11 @@ session; prefixes in capitals are always accepted. Such a prefix (or `run`, `add
 
 ### Sessions `claude-close-self` may close
 
-It closes only tmux sessions whose name starts with `claude-agenda-`. To let it close sessions opened by
-your own launcher, put one extended regex per line in `~/.config/claude-agenda/close-self-allow` (another
+It closes only tmux sessions whose name starts with `claude-agenda-`, or that carry the tmux option
+`@claude_agenda=1`. `claude-agenda` starts your `launch_command` with `CLAUDE_AGENDA_RUN=1`; a launcher that
+sees it can tag the session it opens (`tmux set-option -t =NAME @claude_agenda 1`; `claude-open` from
+remote-sessions 0.6.1 does), which works whatever the session name is. To let it close sessions opened by
+your own launcher by name instead, put one extended regex per line in `~/.config/claude-agenda/close-self-allow` (another
 file: `$CLAUDE_CLOSE_SELF_ALLOW_FILE`; blank lines and `#` lines are ignored), or set one regex in
 `CLAUDE_CLOSE_SELF_ALLOW`:
 

@@ -1,7 +1,7 @@
 ---
 name: launchd-agenda
 description: Schedule a Claude Code session to run on this Mac at a set time with launchd, locally, with the user's skills, hooks, MCP servers and files, through the `claude-agenda` command. Use when the user says "schedule this", "run /some-skill every Monday at 9", "every night at 23:00 do X", "tomorrow at 8 run Y", "agenda", "agendar", "list the scheduled Claude jobs", "remove that schedule", or asks for a local cron for Claude. Not for cloud routines, which run on a remote machine.
-version: "0.4.0"
+version: "0.4.1"
 metadata:
   author: Lucas Saldanha Werneck <lucas@2olhares.com>
   tags: [macos, launchd, schedule, cron, tmux]

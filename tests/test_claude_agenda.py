@@ -353,6 +353,14 @@ class Config(Base):
         with open(os.path.join(self.t, "logs", "claude-agenda-launch.log")) as f:
             self.assertIn("launched", f.read(), "the launcher's output goes to claude-agenda-launch.log")
 
+    def test_launch_command_gets_the_claude_agenda_marker(self):
+        self.tmux_state()
+        self.config(launch_command=self.launcher("{dir}", "--name", "{name}"))
+        r = self.agenda("NIGHTLY", "/inbox", "--dir", "x")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(os.path.join(self.t, "launcher-env.txt")) as f:   # claude-open tags the tmux session on it
+            self.assertEqual(f.read(), "1")
+
     def test_launch_command_still_closes_idle_and_respects_busy(self):
         self.config(launch_command=self.launcher("{name}"))
         with open(os.path.join(self.home, ".config", "claude-agenda", "close-self-allow"), "w") as f:
