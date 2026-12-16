@@ -4,7 +4,8 @@
 # (default 30), so the final answer reaches the app / Remote Control before the session goes away.
 #
 # Safety: it only acts on tmux sessions whose name starts with "claude-agenda-" (the names
-# claude-agenda gives them), or matches an extended regex from your allow-list:
+# claude-agenda gives them), that carry the tmux option @claude_agenda=1 (set by the launcher claude-agenda
+# ran, e.g. claude-open, whatever the name), or whose name matches an extended regex from your allow-list:
 #   - one regex per line in ~/.config/claude-agenda/close-self-allow (or $CLAUDE_CLOSE_SELF_ALLOW_FILE);
 #     blank lines and lines starting with # are ignored. The file is outside the plugin, so it
 #     survives plugin updates. Use it when sessions are opened by your own launch_command.
@@ -20,6 +21,11 @@ TM=$(command -v tmux || { [ -x /opt/homebrew/bin/tmux ] && echo /opt/homebrew/bi
 sess=$("$TM" display-message -p '#S' 2>/dev/null)
 allowed=no
 case "$sess" in claude-agenda-*) allowed=yes ;; esac
+# The tag claude-agenda's launcher puts on the sessions it opens (tmux user option @claude_agenda):
+# works whatever the name, even one a launcher had to shorten.
+if [ "$allowed" = no ] && [ "$("$TM" display-message -p '#{@claude_agenda}' 2>/dev/null)" = 1 ]; then
+  allowed=yes
+fi
 if [ "$allowed" = no ] && [ -n "${CLAUDE_CLOSE_SELF_ALLOW:-}" ] \
    && printf '%s\n' "$sess" | grep -Eq -- "$CLAUDE_CLOSE_SELF_ALLOW"; then
   allowed=yes

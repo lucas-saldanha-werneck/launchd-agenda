@@ -346,8 +346,11 @@ def run_launcher(prefix, cmd, folder, timeout=180):
                       f"{' '.join(shlex.quote(c) for c in cmd)}\n")
             out.flush()
             kw = {"start_new_session": True} if os.name == "posix" else {}
+            # CLAUDE_AGENDA_RUN=1 tells the launcher (claude-open) to tag the tmux session it starts, so
+            # claude-close-self knows claude-agenda opened it whatever the (possibly shortened) name is
             proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
-                                    cwd=folder if os.path.isdir(folder) else None, **kw)
+                                    cwd=folder if os.path.isdir(folder) else None,
+                                    env=dict(os.environ, CLAUDE_AGENDA_RUN="1"), **kw)
     except OSError as e:
         log(f"{prefix}: error - launch_command failed to run ({e})")
         return 1

@@ -15,7 +15,7 @@ PY="$(command -v python3 || command -v python)"
 # fake tmux: prints $FAKE_TMUX_NAME for display-message and records every call
 mkdir -p "$W/fakebin"
 printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$FAKE_DIR/tmux-calls"' \
-  '[ "$1" = display-message ] && printf "%s\n" "$FAKE_TMUX_NAME"' \
+  '[ "$1" = display-message ] && case "$*" in *@claude_agenda*) printf "%s\n" "$FAKE_TMUX_TAG" ;; *) printf "%s\n" "$FAKE_TMUX_NAME" ;; esac' \
   '[ "$1" = run-shell ] && printf "%s" "$3" > "$FAKE_DIR/run-shell-cmd"' \
   '[ "$1" = kill-session ] && printf "%s" "$3" > "$FAKE_DIR/killed"' 'exit 0' > "$W/fakebin/tmux"
 printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$FAKE_DIR/launchctl-calls"' > "$W/fakebin/launchctl"
@@ -31,6 +31,10 @@ echo "$OUT" | grep -q "not closing it" && ! grep -q run-shell "$W/tmux-calls" &&
 OUT=$(TMUX=/tmp/x FAKE_TMUX_NAME=claude-agenda-REPORT-123 sh "$CS" 5)
 echo "$OUT" | grep -q "closes in 5s" && grep -Eq "run-shell -b sleep 5; '[^']*tmux' kill-session -t 'claude-agenda-REPORT-123'" "$W/tmux-calls" \
   && ok "agenda session scheduled to close" || bad "$OUT / $(cat "$W/tmux-calls")"
+OUT=$(TMUX=/tmp/x FAKE_TMUX_NAME=claude-claude-some-long-shortened-na-1797420006 FAKE_TMUX_TAG=1 sh "$CS" 5)
+echo "$OUT" | grep -q "closes in 5s" && ok "session tagged @claude_agenda closes, whatever its name" || bad "$OUT"
+OUT=$(TMUX=/tmp/x FAKE_TMUX_NAME=claude-claude-some-long-shortened-na-1797420006 FAKE_TMUX_TAG= sh "$CS" 5)
+echo "$OUT" | grep -q "not closing it" && ok "same name without the tag is left alone" || bad "$OUT"
 OUT=$(TMUX=/tmp/x FAKE_TMUX_NAME=review-7 CLAUDE_CLOSE_SELF_ALLOW='^review-[0-9]+$' sh "$CS")
 echo "$OUT" | grep -q "closes in 30s" && ok "CLAUDE_CLOSE_SELF_ALLOW + default 30 s" || bad "$OUT"
 OUT=$(TMUX=/tmp/x FAKE_TMUX_NAME=claude-agenda-x sh "$CS" abc 2>&1); [ $? = 2 ] && ok "bad delay rejected" || bad "$OUT"
